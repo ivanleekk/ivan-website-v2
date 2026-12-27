@@ -20,6 +20,8 @@ const config = {
     },
     extend: {
       colors: {
+        night: "#101312",
+        paper: "#f7f3ee",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
