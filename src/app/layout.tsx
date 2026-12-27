@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Schibsted_Grotesk } from "next/font/google";
 import "./globals.css";
-import { Toaster } from "sonner";
 import Script from 'next/script';
+import { ContactProvider } from "@/components/contact";
+import SiteHeader from "@/components/site-header";
 
-const inter = Inter({ subsets: ["latin"] });
+const font = Schibsted_Grotesk({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-    title: "Ivan's Portfolio!",
-    description: "Portfolio and Resume",
+    title: "Ivan Lee | Software engineer and photographer",
+    description: "Photos and career of Ivan Lee, side by side.",
 };
 
 export default function RootLayout({
@@ -17,9 +18,12 @@ export default function RootLayout({
     children: React.ReactNode;
 }>) {
     return (
-        <html lang="en" className={'scroll-smooth'}>
-            <body className={`${inter.className}`}>
-                <main>{children}</main>
+        <html lang="en">
+            <body className={`${font.className}`}>
+                <ContactProvider>
+                    <SiteHeader />
+                    <main>{children}</main>
+                </ContactProvider>
                 <Script id="clarity-script" strategy="afterInteractive">
                     {`(function(c,l,a,r,i,t,y){
                         c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments) };
@@ -27,7 +31,6 @@ export default function RootLayout({
                     y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
                     })(window, document, "clarity", "script", "wd0t3oiw2c");`}
                 </Script>
-                <Toaster />
             </body>
         </html>
     );
